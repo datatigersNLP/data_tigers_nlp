@@ -112,16 +112,3 @@ Ils couvrent la mise en forme des réponses (`src/citations.js`) et le convertis
 deux réponses versionnées. La couche locale a les siens, avec Ollama et E5 simulés : `python -m unittest test_serveur_demo`
 depuis `scripts/rag`. La chaîne v2 a les siens : `python scripts/rag/test_serveur_demo_v2.py` et
 `python scripts/recuperation/test_recuperation_demo.py`, depuis la racine du dépôt.
-
-## Scène animée du menu (#192)
-
-En bas du panneau latéral, le tigre de l'équipe parcourt en boucle de 20 s un chemin, une montagne, des obstacles qu'il
-saute, une rivière en barque, puis il pêche. Le dessin est fait au pixel près sur une grille de 120 x 48, à partir de
-rectangles : `src/scene/scene.js`, une fonction pure du temps, et `src/composants/ScenePixel.jsx`, qui la peint à 12
-images par seconde. Aucune image, aucune requête, aucun stockage, aucune bibliothèque ajoutée.
-
-- Décorative : `aria-hidden`, sans focus. Avec `prefers-reduced-motion`, une seule image fixe. Arrêtée quand l'onglet est
-  caché ou le menu invisible.
-- Les copies de `scene.js`, `scene.test.js` et `ScenePixel.jsx` de `front/` et de `demo_b/` sont identiques octet pour octet.
-- Tests : `node --test src/scene/scene.test.js` (bornes de la grille, palette fermée, déterminisme, boucle de 20 s sans saut,
-  tigre visible à chaque scène, mouvement réel dans chaque scène).
