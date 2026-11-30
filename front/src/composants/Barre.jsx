@@ -3,6 +3,7 @@
 
 import { useEffect, useRef } from "react";
 import logoTigre from "../assets/logo-tigre.svg";
+import ScenePixel from "./ScenePixel.jsx";
 
 // logo de l'équipe (#176) : tigre en pixel art, dessiné sur une grille de 32 pixels (docs/charte/logo/tigre.py) ;
 // affiché à 32 px ou à un multiple, pour que chaque pixel du dessin tombe sur des pixels entiers de l'écran
@@ -159,6 +160,7 @@ export default function Barre({
           <p className="px-1 font-mono text-[11px] text-gris">
             version {__VERSION__} · construite le {__DATE_CONSTRUCTION__}
           </p>
+          <ScenePixel />
         </div>
       </aside>
     </>
