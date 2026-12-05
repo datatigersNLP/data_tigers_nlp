@@ -2345,7 +2345,7 @@ Les sessions 48 à 53 sont reprises le 2 novembre depuis les notes datées conse
 - DM Sans, la police du site, pour le PDF : absente de TeX Live, et le site n'en fournit que des fichiers woff2 ; Inter, déjà dans la chaîne, est gardée.
 - Une image du tigre pour la couverture : le dessin vectoriel lu dans le SVG reste net à toute taille et ne peut pas diverger du logo.
 
-**Ce que l'équipe a validé, et par qui.** Mahé a validé le plan, la fusion dans `main` et la finalisation du dépôt le 5 décembre.
+**Ce que l'équipe a validé, et par qui.** Mahé a validé le plan, la fusion dans `main` et la finalisation du dépôt le 5 décembre. Il a ensuite décidé de terminer sans attendre de relecture : la PR #196 et la PR de `dev` vers `main` sont fusionnées sans approbation, la règle des administrateurs levée le temps de chaque fusion puis rétablie et vérifiée, comme pour la #165 le 15 novembre ; le rapport le dit (section 3.2).
 
 **Temps d'appropriation constaté.** Non mesuré ; à renseigner par Mahé.
 
