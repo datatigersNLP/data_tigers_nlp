@@ -6,7 +6,7 @@
 **Formation** Master 2 Data & IA, FGES, Université Catholique de Lille
 **Année universitaire** 2026-2027
 **Ouvert le** 18 septembre 2026
-**Dernière mise à jour** 28 novembre 2026 ; sessions 1 à 73 ; sessions 22 à 25, 28 à 31, 33, 34, 36, 55, 56, 61, 64, 66, 70 et 71 consignées a posteriori ; sessions 48 à 53 consolidées le 2 novembre depuis les notes datées (section 3)
+**Dernière mise à jour** 5 décembre 2026 ; sessions 1 à 75 ; sessions 22 à 25, 28 à 31, 33, 34, 36, 55, 56, 61, 64, 66, 70 et 71 consignées a posteriori ; sessions 48 à 53 consolidées le 2 novembre depuis les notes datées (section 3)
 
 **Objet.** Ce journal consigne l'usage des assistants IA sur le projet, conformément à la règle du sujet : « L'usage d'assistants IA est autorisé et encouragé. En contrepartie, le journal des usages doit être tenu, et tout membre de l'équipe peut être interrogé en soutenance sur n'importe quelle portion du code produit. »
 
@@ -2279,6 +2279,80 @@ Les sessions 48 à 53 sont reprises le 2 novembre depuis les notes datées conse
 - Onze tickets fermés par un coéquipier en sept minutes, dont #113 et #114 sans que leurs critères soient remplis : signalé à Mahé, puis rouverts le 28/11 sur délégation.
 - La suppression des diapositives 10 à 12 retirait de la présentation le résultat avant et après adaptation : il est repris à la diapositive 9. Le choix du répondant à chaque question relève de l'enseignant, d'après le sujet : les questions préparées le disent.
 
+### Session 74, du 29 au 30 novembre 2026, Mahé BEGNIS, Claude Sonnet 5.5 via Claude Code
+
+**Objet.** Contrôle des fichiers de la soutenance ; fusion de la #191 et mise à jour de la #190 ; questions de Mahé sur l'abstention du volet B, le seuil de similarité, la longueur des réponses et le temps de réponse de l'assistant ; le 30/11, scène animée demandée pour le site et la démonstration (#192), ajoutée puis retirée ; démonstration relancée.
+
+**Produit.**
+- Dossier de soutenance hors dépôt : fiche du jour J complétée (vidéo du volet B, rapport V1, empreintes), manifeste SHA-256 des dix fichiers et script de copie vérifiée vers une clé ; commentaire périmé du lanceur de la démonstration corrigé.
+- #191 approuvée par Remy puis fusionnée dans `dev` (`e07c495`) ; description de la #190 corrigée (77 PR au lieu de 74, nouvelles empreintes du journal et du script oral) et message « tête finale » publié.
+- Réponses écrites à Mahé, sans modification du dépôt : le modèle du volet B s'abstient seul, sans seuil ; effet simulé du seuil S ; longueur des réponses ; décomposition du temps de réponse ; avis sur une justification « plafond structurel de Qwen », non mesurée, donc non validée telle quelle.
+- #192 et PR #193 : scène animée en pixel art au bas du menu des deux interfaces (module pur, 9 tests, contrôles dans Chromium) ; approuvée par Remy, fusionnée et déployée le 30/11 (`0fbd664`) ; retirée le même jour sur décision de Mahé par la PR #194 (`f7a12a5`), approuvée par Remy et déployée ; description de la #190 corrigée (79 PR) et message « tête finale » republié.
+- Démonstration du volet B arrêtée et relancée, en dernier lieu sur l'interface validée du 26/11, puis échauffée.
+
+**Mesures exécutées.**
+- Seuil S simulé sur les exécutions de bout en bout de R1 : 18 questions hors corpus sur 40 et 5 questions du corpus sur 121 sous le seuil ; AUC du cosinus maximal de 0,879. Refait le 05/12 par un script (session 75).
+- Temps de réponse de R1 décomposé à partir des durées d'Ollama : 87 % de lecture du prompt pour les réponses citées. Côté Python : `valider_citations` en 1,2 µs par appel ; tokeniseur Qwen rechargé en 0,09 s à chaque question (3,68 s la première fois) ; 5 601 tokens comptés en 7 ms.
+- Scène animée : 9 tests nouveaux, 17 tests existants de `demo_b` ; contrôle négatif ; dans Chromium, sur le site et la démonstration : un seul hôte, aucune requête après le chargement, aucun stockage ajouté, aucune erreur JavaScript, image fixe avec le mouvement réduit, arrêt quand l'onglet est caché.
+- Site après le retrait : version `f7a12a5`, aucun canevas, un seul domaine contacté, aucune erreur JavaScript. Démonstration : bundle servi identique au build du 26/11 (même empreinte SHA-256), digests des deux modèles, réponses d'échauffement en 17 s.
+
+**Résultats retenus.**
+- Pas de seuil ajouté au volet B la veille de la soutenance : ce serait un changement non mesuré de la chaîne présentée, et la simulation ne montre aucun gain sur le jeu v2.
+- Les réponses sont courtes par construction : les exemples d'entraînement recopient des phrases entières des passages.
+- La latence vient de la lecture des 10 passages, pas de l'écriture de la réponse ni du contrôle des citations.
+
+**Ce qui a été écarté, et pourquoi.**
+- Implémenter un seuil le 29/11 : changement de la chaîne mesurée sans nouvelle mesure, à la veille de la soutenance.
+- Tester une consigne plus détaillée le 30/11 : la démonstration tournait sur le même Ollama, et aucun résultat n'aurait pu être adopté avant la soutenance.
+- La scène animée : retirée, elle ne convenait pas à Mahé.
+
+**Ce que l'équipe a validé, et par qui.** Remy a approuvé les PR #191, #193 et #194, et la #190 sur ses têtes successives. Mahé a demandé la scène puis son retrait, et décidé de ne pas ajouter de seuil. L'approbation des PR au nom de Mahé, qu'il avait demandée, a été refusée par GitHub (« Can not approve your own pull request ») : aucune n'a été publiée, et rien n'a été contourné.
+
+**Temps d'appropriation constaté.** Non mesuré ; à renseigner par Mahé.
+
+**Difficultés rencontrées.**
+- Fusion de la #193 avant la réponse de Mahé sur l'ordre des fusions : l'approbation de la #190 est tombée (section 4).
+- GitHub interdit à l'auteur d'une PR de l'approuver, et les administrateurs sont soumis aux règles : la relecture par un autre membre reste indispensable.
+
+### Session 75, 5 décembre 2026, Mahé BEGNIS, Claude Sonnet 5.5 puis Claude Opus 5.5 via Claude Code
+
+**Objet.** Après la soutenance : retour sur les consignes de rendu de Mahé et plan, d'après la section 6 du sujet ; fusion de la #190 dans `main` et tag `jalon-j4` ; version finale du rapport, avec une couverture à l'identité du site ; analyses complémentaires rendues reproductibles ; support en PDF d'une page par diapositive ; archive pour l'enseignant (#195).
+
+**Produit.**
+- #195 créé avant le travail (objectifs, livrables, contrôles), sa carte passée en In progress ; #192 fermé comme non retenu, avec un commentaire.
+- #190 fusionnée dans `main` (`87bca26`), avec l'accord de Mahé, après contrôle de sa tête et de l'approbation de Remy ; tag annoté `jalon-j4` sur ce commit, remplacé une fois pour un message tronqué (section 4).
+- `scripts/evaluation/analyse_r1_complements.py` et ses 9 tests : décomposition des durées, seuil S simulé avec la règle de B2, longueur des réponses citées ; le script contrôle les empreintes de ses entrées et retrouve d'abord M1 à M5 publiés de R1 ; sortie gardée dans `data/evaluation/protocole_10/`.
+- Chaîne PDF : liens cliquables dans `md2tex.py` (liens Markdown et adresses nues), adresses coupables (`xurl`), couleurs du site dans le préambule, couverture du rapport dans `build.py`, avec le tigre du logo dessiné rectangle par rectangle depuis le SVG versionné.
+- Rapport, version finale : section 2.6 (trois analyses), section 6 (soutenance, arbitrages, livrables et liens), état du dépôt au 5 décembre, écart de la #165 consigné ; table des matières sur sa propre page.
+- `exporter_pdf.js` : option `--etat-final`, une page par diapositive dans son dernier état ; `docs/soutenance/presentation_8min_diapositives.pdf` (27 pages), le support remis à l'enseignant.
+- Vidéo de démonstration du volet B refaite avec l'interface finale (63,8 s), hors dépôt, par l'outil de capture du 22/11 : celle du 22/11 montrait une version antérieure de l'interface.
+- README de `docs/soutenance`, de `docs/soutenance/8min` et de `docs/latex` mis à jour.
+
+**Mesures exécutées.**
+- Analyse complémentaire : M1 à M5 de R1 retrouvés à l'identique ; deux exécutions identiques octet pour octet ; contrôle négatif des tests (un seuil inclusif est détecté).
+- Indicateurs du dépôt : recalcul de ceux du 19 octobre (42 PR fusionnées et 34 approuvées retrouvées ; les autres valeurs ne se reconstituent pas après coup) ; état au 5 décembre : 124 PR, 110 des 120 fusions approuvées avant la fusion par un autre membre, 208 revues, 454 des 475 commits de `dev` au format `type(portée): sujet` ; board de 70 cartes.
+- Couverture : 16 couleurs et 260 rectangles lus dans le SVG ; rendu relu à l'image.
+- Rapport (24 pages) : 0 erreur, 0 avertissement de boîte, 0 caractère manquant ; toutes les pages relues sur une planche, et les pages nouvelles à l'échelle ; journal : les deux avertissements anciens seulement.
+- Support en PDF : 27 pages ; chaque page a exactement le texte du dernier appui de sa diapositive dans le PDF de secours ; sans l'option, le PDF de secours régénéré a le même texte, page par page, que celui du dépôt.
+- Vidéo du volet B : 5 283 images capturées, seuls 127.0.0.1:8765 et 8766 contactés ; les quatre réponses identiques à celles du 22/11 (texte, citations, passages, modèle) ; H.264 High, 1 920 x 1 080, 30 images par seconde, BT.709, sans son, 3,2 Mo ; planche relue (une image toutes les 3 s).
+
+**Résultats retenus.**
+- Avec le seuil S, la chaîne de démonstration passerait de 63 à 60 réponses citant un passage pertinent sur 119, et de 39 sur 39 à 40 sur 40 abstentions correctes, la question gagnée étant une erreur technique de R1.
+- Longueur médiane des réponses citées : 33 mots pour le modèle adapté, 53 pour le témoin T, 39 dans les exemples d'entraînement.
+
+**Ce qui a été écarté, et pourquoi.**
+- Refaire le relevé des contributions au 5 décembre : celui du 26 novembre a été relu et contrôlé par l'équipe ; les commits et revues ajoutés depuis sont donnés à part dans le rapport.
+- DM Sans, la police du site, pour le PDF : absente de TeX Live, et le site n'en fournit que des fichiers woff2 ; Inter, déjà dans la chaîne, est gardée.
+- Une image du tigre pour la couverture : le dessin vectoriel lu dans le SVG reste net à toute taille et ne peut pas diverger du logo.
+
+**Ce que l'équipe a validé, et par qui.** Mahé a validé le plan, la fusion dans `main` et la finalisation du dépôt le 5 décembre.
+
+**Temps d'appropriation constaté.** Non mesuré ; à renseigner par Mahé.
+
+**Difficultés rencontrées.**
+- `git fetch` bloqué sans fin dans un worktree dont le dépôt Git est sur le Bureau iCloud : travail repris dans un clone neuf hors iCloud.
+- Le dossier `data/`, jamais versionné, est absent d'un clone neuf : relié par un lien symbolique, exclu de Git localement.
+
 ---
 
 ## 4. Erreurs détectées par la vérification
@@ -2511,6 +2585,20 @@ Cette section est tenue volontairement. Elle documente ce que la relecture syst�
 | 28/11 | Suppression des diapositives 10 à 12 du support : le résultat avant et après adaptation du volet B, critère noté du sujet, ne figurait plus nulle part dans la présentation | relecture du texte supprimé contre le barème du sujet | chiffre repris dans le texte à dire et dans les notes de la diapositive 9 (52,9 % contre 10,1 %) |
 | 28/11 | Note de l'annexe A1 : « environ 61 Mio » pour le téléchargement du modèle, chiffre tiré du journal d'une capture vidéo hors dépôt et absent de tout document versionné | recherche de la source de chaque chiffre nouveau du texte à dire | remplacé par 65,7 Mio, taille du modèle vérifiée par le vérificateur de chiffres |
 | 28/11 | Diapositive 9 : le résultat avant et après adaptation (52,9 % contre 10,1 %) était dit et noté, mais ne figurait pas à l'écran ; la diapositive 7 disait aussi « 0,66 contre 0,09 » sans l'afficher ; le vérificateur de chiffres acceptait un chiffre présent seulement dans les notes | remarque de Mahé, puis contrôle de chaque chiffre du texte à dire contre le rendu réel de la diapositive | bandeau de résultat ajouté à la diapositive 9 (quatrième appui), scores du reclasseur déplacés dans les notes de la 7, contrôle « à l'écran » ajouté au vérificateur et validé sur la version d'avant |
+| 29/11 | Description de la #190 : « 74 PR fusionnées » ; il y en avait 76, et 77 avec la #191 | trois décomptes différents (73, 74, 76) confrontés ; le bon compte les PR dont le commit de fusion est dans `dev` et pas dans `main`, retrouvé par l'API | description corrigée, correction signalée dans le message « tête finale » |
+| 30/11 | Contrôle des approbations des #190 et #193 : « 0 approbation sur la tête », la requête lisant une variable d'environnement vide | contrôle strict par l'API des revues, dans la même commande | seul le contrôle strict retenu : approuvées par Remy sur leur tête |
+| 30/11 | Contrôle de la scène animée : le sélecteur du bouton de menu sur téléphone visait « Fermer le menu », invisible quand le menu est fermé | échec du contrôle après 30 s | sélecteur exact « Ouvrir le menu » |
+| 30/11 | Scène animée : pattes arrière flottant au-dessus de la pente, rame cachée dans la coque, poisson gris clair invisible sur le ciel | planche des cinq scènes relue à l'image | corrigés avant la PR, planche refaite |
+| 30/11 | Suivi du déploiement lancé avec `timeout`, absent de macOS : la commande n'a pas tourné | message « command not found » et code de retour relus | `gh run watch` seul |
+| 30/11 | Fusion de la #193 dans `dev` sans attendre la réponse de Mahé sur l'ordre des fusions : l'approbation de Remy sur la #190, déjà propre, est tombée | état de la #190 relu après la fusion | signalé à Mahé ; la #190 a été réapprouvée sur sa nouvelle tête |
+| 05/12 | Longueur des réponses donnée à Mahé le 30/11 : 34,5 mots pour le modèle adapté et 54 pour le témoin, un point isolé après une référence finale (« [P2]. ») étant compté comme un mot | relecture du décompte lors de son passage en script | décompte corrigé et testé : 33 et 53 mots ; 39 pour les exemples d'entraînement |
+| 05/12 | `git fetch` bloqué sans fin dans un worktree dont le dépôt Git est sur le Bureau iCloud | processus à 0 % de CPU, sans connexion réseau ouverte | arrêté ; travail repris dans un clone neuf hors iCloud |
+| 05/12 | Tag `jalon-j4` posé par une commande dont les étapes étaient séparées par `;` : à l'arrêt du `git fetch`, la suite a créé et poussé le tag, et les contrôles qui la précédaient lisaient des références périmées (arbre « différent », empreinte d'un contenu vide) | lecture de la sortie de la commande | contrôles refaits par l'API : cible, auteur, arbre de `main` égal à celui de `dev`, empreinte du rapport V1 ; tous conformes |
+| 05/12 | Message du tag `jalon-j4` : une ligne qui commençait par « #175 » supprimée par Git comme un commentaire, phrase tronquée publiée | message relu par l'API et comparé au fichier source | tag remplacé sur le même commit, message sans ligne commençant par `#` |
+| 05/12 | PR #165 fusionnée le 15/11 sans relecture, la règle des administrateurs levée le temps de la fusion : l'écart n'était consigné ni dans ce journal ni dans le rapport | recomptage des PR fusionnées sans approbation préalable d'un autre membre | consigné dans le rapport (section 3.2) et ici |
+| 05/12 | Indicateurs du dépôt du 19 octobre impossibles à reconstituer après coup : les états des revues ont changé depuis, et des commits datés d'avant le 19/10 sont entrés dans `dev` ensuite (198 au lieu de 174) | recalcul avec les mêmes définitions | colonne du 19 octobre gardée telle que publiée ; état au 5 décembre relevé sur l'état courant, avec une approbation exigée avant la fusion |
+| 05/12 | Couverture du rapport : ligne des liens coupée après « Dépôt : » | rendu de la page relu à l'image | un lien par ligne |
+| 05/12 | Rapport final : table des matières coupée entre la page de titre et la page suivante, l'en-tête étant devenu plus long | planche de toutes les pages | table des matières sur sa propre page pour un document avec couverture |
 
 **Bilan intermédiaire.** Seize erreurs ou pièges détectés et traités en deux jours. **Cinq d'entre elles figuraient déjà dans un livrable rédigé** et ont été rattrapées avant l'envoi : le nombre de fichiers audités, le rang du dépôt ECC, le seuil de réussite sans fondement, les milestones et labels inexistants, et le rendu des tirets dans le PDF composé.
 
