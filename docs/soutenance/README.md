@@ -17,7 +17,7 @@
 | `presentation.md` | démonstration (1 diapositive, 3 min 50), présentation (10 diapositives, 7 min 57), annexes (15 diapositives, pour les questions) |
 | `pitch.pdf`, `presentation.pdf` | rendus Marp de ces deux fichiers |
 | `soutenance.html` | les 31 diapositives en une page animée, sans aucune ressource externe |
-| `presentation_8min.html` | **support du format de 8 minutes** : 9 diapositives animées et 17 annexes dont les deux démonstrations en direct, schémas construits sur des données réelles, notes et chronomètre (touche N) ; source et contrôles dans `8min/`. `presentation_8min.pdf` en est le PDF de secours, une page par appui |
+| `presentation_8min.html` | **support du format de 8 minutes** : 9 diapositives animées et 17 annexes dont les deux démonstrations en direct, schémas construits sur des données réelles, notes et chronomètre (touche N) ; source et contrôles dans `8min/`. `presentation_8min.pdf` en est le PDF de secours, une page par appui ; `presentation_8min_diapositives.pdf`, le PDF remis à l'enseignant, une page par diapositive dans son état final (27 pages, #195) |
 | `figures/*.svg` | les 8 figures, générées par `outils/figures.py` ; ne pas les modifier à la main |
 | `outils/figures.py` | génère les figures ; échelles exactes et contrôle de la largeur des textes |
 | `outils/construire_html.py` | construit `soutenance.html` à partir des deux fichiers Marp |

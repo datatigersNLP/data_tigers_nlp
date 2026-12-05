@@ -6,11 +6,13 @@
 **Formation** Master 2 Data & IA, FGES, Université Catholique de Lille
 **Année universitaire** 2026-2027
 **Enseignant** Adrian ROSARI
-**Version** V1, état du 28 novembre 2026 (V0 du 19 octobre), à remettre strictement avant le jalon J4
+**Version** finale, état du 5 décembre 2026 (V1 du 28 novembre, V0 du 19 octobre)
+**Site du volet A** https://datatigersnlp.github.io/data_tigers_nlp/
+**Dépôt** https://github.com/datatigersNLP/data_tigers_nlp, branche `main`, tags `jalon-j4` et `livraison-finale`
 
-**Objet.** Ce rapport suit la section 11 du sujet : analyse technique, retour d'expérience, axes de progression et cinq outils novateurs. La V0 a été écrite à la fin du volet A, le 19 octobre. Cette V1 ajoute le volet B, adapté et mesuré, les améliorations du volet A servies depuis le 15 novembre, la justification du passage de 5 à 10 passages demandée par l'enseignant (section 2.4), les essais d'encodeurs entraînés sur des questions synthétiques, non retenus (section 2.3), et les mentions de confidentialité ajoutées aux deux interfaces (section 2.2). Ce qui reste à mesurer ou à rédiger est signalé explicitement (section 6).
+**Objet.** Ce rapport suit la section 11 du sujet : analyse technique, retour d'expérience, axes de progression et cinq outils novateurs. La V0 a été écrite à la fin du volet A, le 19 octobre, et la V1 avant la soutenance, le 28 novembre. La V1 ajoutait le volet B, adapté et mesuré, les améliorations du volet A servies depuis le 15 novembre, la justification du passage de 5 à 10 passages (section 2.4), les essais d'encodeurs entraînés sur des questions synthétiques (section 2.3) et les mentions de confidentialité (section 2.2). Cette version finale, établie après la soutenance du 30 novembre, ajoute trois analyses faites depuis (section 2.6), le déroulé de la soutenance, les livrables et leurs liens (section 6), et met à jour l'état du dépôt au 5 décembre.
 
-**Sources.** Tous les chiffres proviennent du dépôt (`datatigersNLP/data_tigers_nlp`) : études, protocoles, mesures, classeur de suivi, journal d'usage de l'IA, historique Git et tickets GitHub. L'annexe relie chaque chiffre à sa source. Les mesures du site en ligne datées du 19 octobre 2026 ont été faites sur la version `7e2ce07`. Les questions du jeu v2 et certains jugements ont été produits par Claude, sur autorisation écrite de l'enseignant ; ils sont signalés comme tels (section 3.1).
+**Sources.** Tous les chiffres proviennent du dépôt (`datatigersNLP/data_tigers_nlp`) : études, protocoles, mesures, classeur de suivi, journal d'usage de l'IA, historique Git et tickets GitHub. L'annexe relie chaque chiffre à sa source ; sauf mention d'une autre date, l'état du dépôt est celui du 5 décembre 2026. Les mesures du site en ligne datées du 19 octobre 2026 ont été faites sur la version `7e2ce07`. Les questions du jeu v2 et certains jugements ont été produits par Claude, sur autorisation écrite de l'enseignant ; ils sont signalés comme tels (section 3.1).
 
 *Ce document a été produit avec l'assistance d'outils d'intelligence artificielle. Les usages sont consignés dans le journal prévu par le sujet ; chaque chiffre a été recoupé avec sa source avant publication.*
 
@@ -25,7 +27,7 @@
 
 Le corpus est commun : les 261 fiches pratiques du ministère du Travail, découpées en 4 240 passages, instantané SocialGouv du 11 septembre 2026, sous Licence Ouverte Etalab 2.0. Le cas A3 constitue la couche de récupération du cas B1 : le découpage, l'encodage et l'index sont écrits une fois et servent aux deux volets.
 
-La fin du volet A est marquée par le tag annoté `volet-a-v1`, posé le 18 octobre 2026 sur `main` (`8955962`). Le site en ligne est déployé depuis `dev`. Depuis le 15 novembre, il sert l'encodeur ajusté par l'équipe et affiche 10 passages regroupés par fiche (#164, PR #165). À la demande de l'enseignant, les deux interfaces affichent le logo de l'équipe et une fenêtre de confidentialité (#176, PR #177).
+La fin du volet A est marquée par le tag annoté `volet-a-v1`, posé le 18 octobre 2026 sur `main` (`8955962`). Le site en ligne est déployé depuis `dev`. Depuis le 15 novembre, il sert l'encodeur ajusté par l'équipe et affiche 10 passages regroupés par fiche (#164, PR #165). À la demande de l'enseignant, les deux interfaces affichent le logo de l'équipe et une fenêtre de confidentialité (#176, PR #177). L'état présenté en soutenance est marqué par le tag `jalon-j4`, posé sur `main` le 5 décembre (`87bca26`), et la version remise à l'enseignant par le tag `livraison-finale`.
 
 ## 2. Analyse technique
 
@@ -62,7 +64,7 @@ Pour le volet A, la qualité est celle de l'encodeur ajusté, servi depuis le 15
 | Dimension | Volet A, mesuré | Volet B, mesuré |
 |---|---|---|
 | Coût | aucun coût de service : GitHub Pages, fichiers statiques. Le coût est reporté sur le visiteur : 61,3 Mio transférés à la première visite, puis mise en cache | aucun coût de service, mais un matériel dédié : modèle de 4,36 Gio, démonstration sur un Mac M4 Pro de 24 Gio de mémoire unifiée. Sur une carte NVIDIA, le 19 octobre, 5 694 Mio de VRAM occupés après le premier appel (1 036 Mio avant) |
-| Latence | recherche : 21 ms en médiane sur 10 questions (19 à 24 ms), 46 ms pour la première ; premier résultat 20,1 s après l'ouverture d'une page jamais visitée, sur la connexion de mesure | chaîne de démonstration (10 passages, reclasseur) : 11,8 s par question en médiane sur le jeu v2, contre 4,9 s pour l'ancienne chaîne à 5 passages. Le premier appel charge le modèle : 37,7 s, dont 19,1 s de chargement, le 19 octobre sur une carte NVIDIA |
+| Latence | recherche : 21 ms en médiane sur 10 questions (19 à 24 ms), 46 ms pour la première ; premier résultat 20,1 s après l'ouverture d'une page jamais visitée, sur la connexion de mesure | chaîne de démonstration (10 passages, reclasseur) : 11,8 s par question en médiane sur le jeu v2, contre 4,9 s pour l'ancienne chaîne à 5 passages. Pour une réponse citée, 10,8 s sur 12,2 s servent à lire le prompt et 1,4 s à écrire la réponse (section 2.6). Le premier appel charge le modèle : 37,7 s, dont 19,1 s de chargement, le 19 octobre sur une carte NVIDIA |
 | Qualité | Recall@5 de 63,0 % sur 73 questions du corpus (IC 95 % : 50,9 à 73,6), contre 43,8 % pour l'encodeur de base et 42,5 % pour BM25. Avec 10 passages regroupés par fiche, une fiche pertinente est affichée pour 93,2 % des questions | réponses citant un passage pertinent : 52,9 % (63 sur 119) avec le modèle adapté, 10,1 % avec le modèle d'origine ; +16,9 points [+6,4 ; +27,3] sur l'ancienne chaîne, démontré. Abstention correcte sur les 39 questions hors corpus évaluées, hors corpus au sens du protocole 10. Jugées à l'aveugle par deux membres, sur 20 réponses par modèle de l'ancienne chaîne : pas plus exactes, mais mieux appuyées sur leurs passages (#52) |
 | Contrôle | tout est figé et vérifiable : modèle, index et passages par empreinte SHA-256, versions épinglées, vecteurs identiques bit à bit entre q8 d'origine et q8 élagué (822 sur 822) | poids et gabarit figés par empreinte, température 0, graine fixée ; mais le comportement du modèle dépend de données d'entraînement inconnues |
 | Explicabilité | chaque résultat est un passage réel, avec son score de similarité, sa section et le lien vers la fiche ; rien n'est généré. Limite : le score ne se lit qu'en relatif ; les cinq passages de la question sur les congés payés vont de 0,895 à 0,889 | la réponse cite ses passages ; une citation existante ne prouve ni sa justification ni la couverture de chaque affirmation |
@@ -76,7 +78,7 @@ Pour le volet A, la qualité est celle de l'encodeur ajusté, servi depuis le 15
 - dans la configuration de la démonstration, l'assistant local ne journalise ni les questions ni les réponses ;
 - les mentions légales nomment le directeur de la publication, Mahé BEGNIS, et l'hébergeur.
 
-Après la fusion de la #177, ces points ont été revérifiés le 26 novembre sur le site déployé (version `6acc699`) : un seul domaine contacté, aucune requête pendant l'ouverture de la fenêtre ni pendant une question, aucun cookie ni entrée dans le stockage local du navigateur, et un cache de 95,5 Mio, soit environ 100 Mo comme annoncé. Ce contrôle a été fait sous Chromium seulement ; il ne dit rien de la valeur juridique du texte.
+Après la fusion de la #177, ces points ont été revérifiés le 26 novembre sur le site déployé (version `6acc699`) : un seul domaine contacté, aucune requête pendant l'ouverture de la fenêtre ni pendant une question, aucun cookie ni entrée dans le stockage local du navigateur, et un cache de 95,5 Mio, soit environ 100 Mo comme annoncé. Ce contrôle a été fait sous Chromium seulement ; il ne dit rien de la valeur juridique du texte. Après le redéploiement du 30 novembre (version `f7a12a5`, section 6), un contrôle sous Chromium a de nouveau relevé un seul domaine contacté et aucune erreur JavaScript.
 
 ### 2.3 Ce que les mesures ont appris
 
@@ -137,6 +139,26 @@ Sources : commentaire de l'amendement A1 sur le #138 ; `docs/etudes/evaluation/1
 - **Effet de l'adaptation** : avec le modèle d'origine (témoin T), la même chaîne ne cite un passage pertinent que pour 10,1 % des questions (54 gagnées par l'adaptation, 3 perdues).
 - **Prix** : 11,8 s par question en médiane, contre 4,9 s pour B2, à cause des 10 passages et du reclasseur.
 
+### 2.6 Trois analyses faites après la soutenance
+
+Ces analyses sont descriptives et faites a posteriori, en dehors de tout protocole : elles ne changent aucune décision. Elles portent sur les exécutions de bout en bout du 21 novembre (protocole 10, jeu v2, chaîne de démonstration avec le modèle adapté). Elles se rejouent par `scripts/evaluation/analyse_r1_complements.py`, qui contrôle l'empreinte de ses entrées et retrouve d'abord à l'identique les métriques publiées (section 2.5).
+
+**Où passe le temps d'une réponse.** Pour les 86 réponses citées, la durée médiane est de 12,2 s :
+- **10,8 s, soit 87 %, pour lire le prompt** : 4 072 tokens, à 380 tokens par seconde ;
+- **1,4 s, soit 12 %, pour écrire la réponse** : 61 tokens, à 44 tokens par seconde ;
+- **le contrôle des citations et le comptage des tokens sont négligeables** : de l'ordre de la microseconde et de 0,1 s, mesurés le 30 novembre.
+
+La latence vient donc de la longueur du contexte, pas de la génération. L'ancienne chaîne, à 5 passages (1 714 tokens de prompt en moyenne sur le jeu v2), répondait en 4,9 s : c'est le prix du rappel gagné en section 2.4. Une réponse plus longue coûterait environ 4 s par centaine de mots, à 1,8 token par mot.
+
+**Un seuil de similarité aurait-il aidé ?** La chaîne de démonstration n'a pas de seuil : le modèle s'abstient seul. À température nulle, l'effet du seuil S de l'ancienne chaîne se calcule exactement : une question dont le cosinus maximal est sous S devient une abstention sans appel au modèle, et les autres gardent leur réponse.
+- **Hors corpus** : 18 des 40 questions sont sous le seuil, mais le modèle s'abstenait déjà sur 17 d'entre elles ; la dernière avait échoué pour une erreur technique, et deviendrait une abstention. M1 passerait de 39 sur 39 à 40 sur 40, sans abstention correcte de plus parmi les questions traitées.
+- **Dans le corpus** : 5 des 121 questions sont sous le seuil ; le modèle s'abstenait sur 2 et répondait aux 3 autres en citant un passage pertinent. M4 passerait de 63 à 60 sur 119.
+- **Pourquoi** : sur ce jeu, le cosinus maximal sépare mal les deux populations (AUC de 0,879). Il va de 0,832 à 0,884 pour les questions hors corpus, et de 0,843 à 0,912 pour celles du corpus.
+
+Sur le jeu v2, le seuil coûterait trois réponses sans rien apporter. Il resterait un filet indépendant du modèle pour des saisies sans rapport avec le droit du travail, ou pour des tentatives de détourner la consigne, qui n'ont pas été mesurées.
+
+**La longueur des réponses.** Les réponses citées du modèle adapté comptent 33 mots en médiane (de 21 à 46 pour la moitié centrale), en une phrase. Celles du témoin T en comptent 53, en trois phrases, sur les 19 questions où il cite un passage. L'adaptation reproduit la forme de ses exemples d'entraînement : 39 mots en médiane, une phrase. Ces exemples recopient des phrases entières des passages. Ce choix a été fait après le refus du premier lot à la relecture (8 exemples faux sur 30), dont les réponses prêtaient aux passages ce qu'ils ne disent pas. Chaque phrase est ainsi vérifiable, mais les réponses sont plus souvent incomplètes (section 2.5). Des réponses plus complètes demanderaient des exemples qui récompensent la synthèse de plusieurs passages. S'ils étaient écrits par un modèle plus grand, comme Claude, il faudrait les juger sur des questions humaines : l'encodeur v3-C n'a gagné que sur des questions écrites par le même générateur (section 2.3). Cette piste n'a pas été essayée.
+
 ## 3. Retour d'expérience
 
 Cette partie porte sur la conduite du projet. Les faits ci-dessous sont communs et recoupés avec le dépôt ; les analyses personnelles figurent dans la section 4.
@@ -186,7 +208,7 @@ Cet usage s'écarte de la règle que l'équipe s'était donnée, qui réservait 
 
 Leur utilité constatée est surtout de deux ordres :
 - **Décider sans débat a posteriori** : les protocoles figés ont permis d'appliquer la règle de repli.
-- **Rattraper des erreurs** : le journal recense 224 erreurs ou pièges détectés par la vérification au 28 novembre (68 au 18 octobre, dont 32 du 11 au 18 octobre).
+- **Rattraper des erreurs** : le journal recense 238 erreurs ou pièges détectés par la vérification au 5 décembre (68 au 18 octobre, dont 32 du 11 au 18 octobre).
 
 Les PDF sont produits depuis le Markdown par une chaîne LaTeX commune (`docs/latex`).
 
@@ -194,8 +216,8 @@ Les PDF sont produits depuis le Markdown par une chaîne LaTeX commune (`docs/la
 
 **Dépôt Git.**
 - **Branches** : `main` reçoit l'état livrable, `dev` l'intégration (le site est déployé depuis `dev`), et chaque ticket a sa branche `feat/`, `fix/` ou `docs/` suivie de son numéro.
-- **Jalons** : ils sont marqués par des tags annotés (`jalon-j2`, `jeu-questions-v1`, `mi-parcours`, `volet-a-v1`) et une branche d'observation (`observation/mi-parcours`).
-- **Protection** : `dev` et `main` exigent depuis le 10 octobre une approbation, y compris pour les administrateurs, et un nouveau commit annule les approbations antérieures.
+- **Jalons** : ils sont marqués par des tags annotés (`jalon-j2`, `jeu-questions-v1`, `mi-parcours`, `volet-a-v1`, `jeu-questions-v2`, `jalon-j4` et `livraison-finale`) et une branche d'observation (`observation/mi-parcours`).
+- **Protection** : `dev` et `main` exigent depuis le 10 octobre une approbation, y compris pour les administrateurs, et un nouveau commit annule les approbations antérieures. Une exception : le 15 novembre, la PR #165 (encodeur ajusté servi sur le site) a été fusionnée sans relecture, sur décision de Mahé, la règle des administrateurs ayant été levée le temps de la fusion puis rétablie. Cet écart n'avait pas été consigné avant cette version. Les deux PR de cette version finale, la #196 et la PR de `dev` vers `main` qui la suit, ont été fusionnées de la même façon le 5 décembre, sur décision de Mahé de terminer le projet sans attendre de relecture.
 
 | Indicateur, au 19 octobre | Valeur |
 |---|---|
@@ -210,7 +232,9 @@ Les 8 PR fusionnées sans approbation enregistrée se répartissent ainsi :
 - une après une demande de modification traitée, sans approbation formelle (#32) ;
 - une intégrée par une autre PR approuvée (#86, par la #87).
 
-**Board de tickets.** Le board (GitHub Projects) porte l'état des tickets sur sept colonnes : Backlog, Todo, In progress, Besoin d'aide, A discuter, Test et Done ; le classeur de suivi le complète par les dates et les charges. Au 28 novembre, il compte 68 cartes : 65 en Done (64 tickets et la PR #32), 2 en In progress (#113, le rapport, et #114, la soutenance, rouverts ce jour parce que leurs critères ne sont pas remplis) et une en Todo (#140, l'export de l'adaptateur), les autres colonnes étant vides. L'état de chacune des 67 cartes de ticket concorde avec celui du ticket ; deux tickets ouverts, les réunions hebdomadaires des 2 et 9 décembre (#18 et #19), n'y figurent pas. La figure ci-dessous, transmise par Jibril, montre la vue Board avant cette réouverture : #113 et #114 y sont encore en Done.
+**Au 5 décembre**, avant les deux PR de cette version finale, le dépôt compte 124 PR : 120 fusionnées, 4 fermées sans fusion, aucune ouverte. 110 des 120 PR fusionnées ont reçu, avant leur fusion, l'approbation d'un autre membre que leur auteur ; les dix autres sont les huit ci-dessus, la #42, approuvée après sa fusion, et la #165. 208 revues ont été déposées : 123 approbations en vigueur, 23 approbations annulées par un commit ultérieur, 23 demandes de modification et 39 commentaires. Sur `dev`, 454 des 475 commits hors fusion suivent le format `type(portée): sujet` (96 %). Les valeurs du 19 octobre ne se recalculent pas à l'identique après coup : des approbations ont été annulées depuis, et des commits plus anciens sont entrés dans `dev` ensuite.
+
+**Board de tickets.** Le board (GitHub Projects) porte l'état des tickets sur sept colonnes : Backlog, Todo, In progress, Besoin d'aide, A discuter, Test et Done ; le classeur de suivi le complète par les dates et les charges. Au 5 décembre, il compte 70 cartes, 69 tickets et la PR #32 : 66 en Done, 2 en In progress (#113, le rapport, et #114, la soutenance, rouverts le 28 novembre parce que leurs critères n'étaient pas remplis) et 2 en Todo (#140, l'export de l'adaptateur, et #195, la livraison finale, passé en In progress à son démarrage), les autres colonnes étant vides. L'état de chacune des 67 cartes de ticket concorde avec celui du ticket ; deux tickets ouverts, les réunions hebdomadaires des 2 et 9 décembre (#18 et #19), n'y figurent pas. La figure ci-dessous, transmise par Jibril, montre la vue Board avant cette réouverture : #113 et #114 y sont encore en Done.
 
 ![Vue Board du projet GitHub, transmise par Jibril : une carte en Todo, 67 en Done (début de la colonne), avant la réouverture de #113 et #114 le 28 novembre.](images/board_projet.png)
 
@@ -221,7 +245,7 @@ Le pilotage a été réel pour la création des tickets, mais rétrospectif pour
 
 **Relecture par un tiers.** La relecture croisée a trouvé des erreurs que l'auteur n'avait pas vues. Sur les 19 erreurs des sessions de Mahé entre le 11 et le 18 octobre, 4 ont été trouvées par Jibril en relecture. Vaneck en a relevé deux dans des PR de Mahé (#76 et #78). Les revues de Jibril sur les PR documentaires (#82, #89, #102) ont vérifié les chiffres contre l'API GitHub et contre le rendu du PDF.
 
-**Assistants d'IA.** Leur usage est consigné session par session : 73 sessions au 28 novembre. Les outils déclarés sont Claude Code, Google Antigravity avec Gemini, ChatGPT et Codex, Qwen Coder en local, et, comme sous-agents de Claude Code, d'autres modèles Claude (Sonnet, Fable et Haiku) pour écrire et juger des questions sous protocole (sessions 68 et 69). La règle d'équipe est que tout élément produit avec un assistant soit relu et vérifié par une mesure avant d'être publié. La section 5 en fait le bilan critique.
+**Assistants d'IA.** Leur usage est consigné session par session : 75 sessions au 5 décembre. Les outils déclarés sont Claude Code, Google Antigravity avec Gemini, ChatGPT et Codex, Qwen Coder en local, et, comme sous-agents de Claude Code, d'autres modèles Claude (Sonnet, Fable et Haiku) pour écrire et juger des questions sous protocole (sessions 68 et 69). La règle d'équipe est que tout élément produit avec un assistant soit relu et vérifié par une mesure avant d'être publié. La section 5 en fait le bilan critique.
 
 ### 3.3 Difficultés
 
@@ -250,7 +274,7 @@ Le pilotage a été réel pour la création des tickets, mais rétrospectif pour
 
 Le seul dépassement (#27) est attribué au mauvais découpage du corpus source, repris ensuite (#35). L'échantillon est trop petit pour analyser les causes de sous-estimation. La cause principale est en amont : les estimations n'ont pas été saisies avant le travail, et une charge réelle ne se reconstitue pas après coup. C'est la lacune de méthode la plus nette du projet à ce stade. Des charges individuelles ont aussi été renseignées après coup dans le classeur de suivi (PR #182, #169 et #187), sans estimation initiale : elles ne permettent pas d'élargir cette analyse.
 
-**Répartition des contributions, mesurée.** La répartition du travail entre les membres est établie par des quantités que GitHub et Git comptent : tickets, commits, lignes de code et de documentation, fichiers ajoutés. Mahé a décidé les 26 et 28 novembre de ne pas la fonder sur des heures, estimées après coup par des méthodes différentes et dont aucune n'a été inscrite pour lui. Le relevé est celui du 26 novembre à 16 h 15 UTC. Les lignes conservées sont lues sur `dev` au commit `ff21f4b`, qui ne change pas. Les 462 commits uniques hors fusions viennent de toutes les branches, des tags et des têtes de PR ; les PR, les revues et les tickets viennent de l'API de GitHub à cet instant. Le relevé se rejoue par `scripts/suivi/contributions.py` avec l'option `--arret` : le contrôle du 27 novembre retrouve sans écart les 20 colonnes du CSV de l'époque. La méthode, les limites et les contrôles sont dans `docs/suivi/CONTRIBUTIONS.md`.
+**Répartition des contributions, mesurée.** La répartition du travail entre les membres est établie par des quantités que GitHub et Git comptent : tickets, commits, lignes de code et de documentation, fichiers ajoutés. Mahé a décidé les 26 et 28 novembre de ne pas la fonder sur des heures, estimées après coup par des méthodes différentes et dont aucune n'a été inscrite pour lui. Le relevé est celui du 26 novembre à 16 h 15 UTC. Les lignes conservées sont lues sur `dev` au commit `ff21f4b`, qui ne change pas. Les 462 commits uniques hors fusions viennent de toutes les branches, des tags et des têtes de PR ; les PR, les revues et les tickets viennent de l'API de GitHub à cet instant. Le relevé se rejoue par `scripts/suivi/contributions.py` avec l'option `--arret` : le contrôle du 27 novembre retrouve sans écart les 20 colonnes du CSV de l'époque. La méthode, les limites et les contrôles sont dans `docs/suivi/CONTRIBUTIONS.md`. Le relevé n'a pas été refait depuis. Du 26 novembre à 16 h 15 UTC au 4 décembre, 16 commits hors fusions ont été ajoutés, tous de Mahé (supports de la soutenance, rapport, journal, et la scène animée ajoutée puis retirée), et 9 revues ont été déposées sur les PR des autres : 8 par Remy et 1 par Jibril.
 
 | Membre | Tickets assignés | dont terminés | Tickets touchés | PR fusionnées | Revues déposées | PR relues | Commits |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -281,17 +305,18 @@ Ces chiffres se lisent avec leurs limites :
 
 ### 3.4 Enseignements
 
-Propositions communes, à discuter en équipe avant la V1 :
+Propositions communes :
 - **Estimer avant de commencer**, dans le ticket, et saisir la charge réelle à la fermeture : c'est la seule façon de produire l'analyse des écarts que demande le sujet.
 - **Consigner le jour même** les sessions d'usage de l'IA et les comptes rendus, pendant la réunion.
 - **Garder les protocoles figés et les règles de repli écrites d'avance** : ils ont permis de décider sans biais et à l'heure.
 - **Mesurer dans les conditions réelles et sur plusieurs plateformes** dès le premier prototype : navigateurs, systèmes, réseau bloqué.
 - **Ne pas juger un modèle entraîné sur des données générées avec un jeu écrit par le même type de générateur** : la v3-C n'était meilleure que sur les questions de Claude. Un jeu humain, même petit, reste le contrôle indispensable.
 - **Automatiser les contrôles** : depuis le 19 octobre, les tests du moteur passent avant chaque déploiement, et un écart de version d'une dépendance arrête la mise en ligne. Ce garde-fou aurait dû exister dès le premier déploiement.
+- **Ne rien ajouter au produit le jour d'une échéance** : la scène animée du 30 novembre a demandé deux PR, deux déploiements et une nouvelle approbation de la PR de livraison, pour revenir à l'état de départ.
 
 ## 4. Axes de progression
 
-Le sujet recommande une rédaction individuelle. Chaque membre complète son encadré : compétences techniques acquises, lacunes et points à approfondir, puis positionnement dans l'équipe, délégation, demandes d'aide, arbitrages, délais.
+Le sujet recommande une rédaction individuelle. Chaque membre complète son encadré : compétences techniques acquises, lacunes et points à approfondir, puis positionnement dans l'équipe, délégation, demandes d'aide, arbitrages, délais. Les encadrés sont ceux de la V1, rédigés par chaque membre avant la soutenance ; ils n'ont pas été réécrits depuis.
 
 ### 4.1 Mahé BEGNIS
 
@@ -404,19 +429,39 @@ Chaque fiche complète figure dans `docs/suivi/outils/`. Les autres candidats so
 
 ### 5.5 Assistants de développement par IA
 
-- **Usage.** Claude Code, Google Antigravity avec Gemini, ChatGPT et Codex, Qwen Coder en local, sur l'ensemble du projet : 73 sessions consignées au 28 novembre. En fin de projet, des sous-agents Claude ont aussi écrit le jeu de test v2 et les paires d'entraînement de la v3-C, sous un protocole figé d'avance.
+- **Usage.** Claude Code, Google Antigravity avec Gemini, ChatGPT et Codex, Qwen Coder en local, sur l'ensemble du projet : 75 sessions consignées au 5 décembre. En fin de projet, des sous-agents Claude ont aussi écrit le jeu de test v2 et les paires d'entraînement de la v3-C, sous un protocole figé d'avance.
 - **Apport.** Une capacité de production et de mesure qui a rendu possible le périmètre du projet.
-- **Critique argumentée.** L'assistant produit des affirmations plausibles et fausses, y compris dans des documents publiés. Le journal recense 224 erreurs ou pièges détectés par la vérification au 28 novembre (68 au 18 octobre). Sur les 19 erreurs des sessions de Mahé du 11 au 18 octobre, 11 figuraient déjà dans une PR, une revue ou un document publiés. Deux exemples : une revue affirmant qu'aucune requête ne partait vers jsDelivr, et une description de PR affirmant que le focus ne sortait jamais du menu. Ces erreurs ont été trouvées par une mesure, un essai, une revue ou la lecture d'une source primaire, et 4 d'entre elles par un relecteur de l'équipe, non par l'assistant. L'assistant ne dispense donc ni de la vérification, ni de la compréhension du code : le sujet rappelle que tout membre peut être interrogé sur n'importe quelle portion du code produit.
+- **Critique argumentée.** L'assistant produit des affirmations plausibles et fausses, y compris dans des documents publiés. Le journal recense 238 erreurs ou pièges détectés par la vérification au 5 décembre (68 au 18 octobre). Sur les 19 erreurs des sessions de Mahé du 11 au 18 octobre, 11 figuraient déjà dans une PR, une revue ou un document publiés. Deux exemples : une revue affirmant qu'aucune requête ne partait vers jsDelivr, et une description de PR affirmant que le focus ne sortait jamais du menu. Ces erreurs ont été trouvées par une mesure, un essai, une revue ou la lecture d'une source primaire, et 4 d'entre elles par un relecteur de l'équipe, non par l'assistant. L'assistant ne dispense donc ni de la vérification, ni de la compréhension du code : le sujet rappelle que tout membre peut être interrogé sur n'importe quelle portion du code produit.
 - **Ce que la documentation ne dit pas.** La vérification doit être conçue pour échouer quand l'affirmation est fausse. Les essais qui ont laissé passer les erreurs ci-dessus étaient trop permissifs : requêtes écoutées au mauvais niveau, focus sur le document jugé acceptable.
 
-## 6. Ce qui reste avant la V1
+## 6. Soutenance et livraison
 
-État au 28 novembre. La mesure de bout en bout de la chaîne de démonstration (section 2.5), la mesure des encodeurs v2-T et v3-C (section 2.3), l'analyse à deux juges de l'exactitude (#52, sections 2.2 et 2.5), les sections 4 et 5 sont faites. Les fiches des outils sont complètes : chaque membre y a sa ligne et sa décision. Les PR #158, #161, #162, #166, #168, #169, #174, #175, #177, #178, #179, #181, #183, #184, #187 et #188 sont fusionnées ; les #180, #185 et #186 l'ont été avec la #178. La #177 a été déployée et le site contrôlé le 26 novembre au soir (section 2.2). L'échéance du 19 novembre pour la V1 n'a pas été tenue.
+**La soutenance du 30 novembre.** Le format a été fixé par l'enseignant : 8 minutes au plus, démonstrations comprises, puis les questions. Le support compte neuf diapositives, dites en 4 min 11 selon le minutage prévu, puis viennent la démonstration du volet A sur le site en ligne et celle du volet B sur le Mac de l'équipe, chacune avec une vidéo de secours. Les orateurs :
+- Remy, diapositives 1 à 4 et clôture ;
+- Mahé, diapositives 5 à 7 ;
+- Jibril, diapositives 8 et 9 ;
+- Vaneck, démonstration du volet A ;
+- Maïmouna, démonstration du volet B.
 
-| Élément | Responsables | Échéance |
+**Deux arbitrages de dernière minute.**
+- **Pas de seuil ajouté au volet B.** La question a été posée la veille de la soutenance. L'ajouter aurait changé la chaîne mesurée sans nouvelle mesure. L'analyse de la section 2.6 montre après coup qu'il n'aurait rien apporté sur le jeu v2.
+- **Une scène animée retirée.** Ajoutée au bas du menu des deux interfaces le 30 novembre (PR #193), elle a été retirée le jour même, faute de convenir (PR #194). L'arbre de `dev` est revenu à l'identique, et le site a été redéployé et recontrôlé.
+
+**Livrables et liens.** Les livrables de la section 6 du sujet sont remis à l'enseignant dans une archive, avec l'empreinte SHA-256 de chaque fichier :
+
+| Livrable | Forme | Lien ou emplacement |
 |---|---|---|
-| PR de `dev` vers `main` et tag final | Mahé | 28/11 |
-| Relecture croisée de cette version, PDF régénéré, livraison de la V1 | Mahé (coordination), toute l'équipe | 28/11 |
+| Site du volet A | en ligne, public | [datatigersnlp.github.io/data_tigers_nlp](https://datatigersnlp.github.io/data_tigers_nlp/) |
+| Dépôt Git | public ; `main` à jour ; tags `jalon-j4` et `livraison-finale` | [github.com/datatigersNLP/data_tigers_nlp](https://github.com/datatigersNLP/data_tigers_nlp) |
+| Rapport | ce document | [`docs/rapport/RAPPORT_FINAL.pdf`](https://github.com/datatigersNLP/data_tigers_nlp/blob/main/docs/rapport/RAPPORT_FINAL.pdf) |
+| Support de présentation | PDF d'une page par diapositive, et page HTML hors ligne | [`presentation_8min_diapositives.pdf`](https://github.com/datatigersNLP/data_tigers_nlp/blob/main/docs/soutenance/presentation_8min_diapositives.pdf), [`presentation_8min.html`](https://github.com/datatigersNLP/data_tigers_nlp/blob/main/docs/soutenance/presentation_8min.html) |
+| Vidéos de démonstration | volet A, filmée le 26 novembre sur le site en ligne ; volet B, filmée le 5 décembre sur l'assistant local, avec l'interface finale | dans l'archive remise à l'enseignant |
+| Board de tickets | projet GitHub de l'organisation, privé | capture en section 3.2 |
+| Classeur de suivi | dates, charges, répartition mesurée | [`docs/suivi/`](https://github.com/datatigersNLP/data_tigers_nlp/tree/main/docs/suivi) |
+| Journal d'usage de l'IA | 75 sessions, erreurs détectées | [`JOURNAL_USAGE_IA.pdf`](https://github.com/datatigersNLP/data_tigers_nlp/blob/main/docs/journal/JOURNAL_USAGE_IA.pdf) |
+| Études et protocoles | découpage, indexation, évaluation, adaptation | [`docs/etudes/`](https://github.com/datatigersNLP/data_tigers_nlp/tree/main/docs/etudes) |
+
+**Ce qui reste ouvert.** Le ticket #140 (export de l'adaptateur, contrôle de requantification) et ceux des Weekly 12 et 13 (#18 et #19) restent ouverts. Les tickets #113 (rapport), #114 (soutenance) et #195 (livraison) seront fermés à l'envoi de l'archive.
 
 ## Annexe. Chiffres et sources
 
@@ -441,3 +486,9 @@ Chaque fiche complète figure dans `docs/suivi/outils/`. Les autres candidats so
 | encodeurs v2-T et v3-C : 2 289 et 2 420 paires, +12,4, −2,2 et −5,5 points | `10_resultats.md`, sections 7 et 7 bis (PR #174) ; `docs/etudes/evaluation/05_amendement_A2.md` et `05_amendement_A3.md` (PR #179, fusionnée) |
 | exactitude jugée à l'aveugle : 6 et 5 sur 20 contre 12 et 8, 20 et 19 sur 20 contre 11 et 12, kappa 0,36 | #52, commentaire du 26 novembre ; grilles des juges et clé hors dépôt (`data/`) |
 | confidentialité des deux interfaces | PR #177 : `front/src/composants/Confidentialite.jsx`, `demo_b/src/composants/Confidentialite.jsx` |
+| durées de la chaîne de démonstration décomposées, seuil S simulé, longueur des réponses : 12,2, 10,8 et 1,4 s, 380 et 44 tokens par seconde, 60 sur 119, 40 sur 40, AUC 0,879, 33, 53 et 39 mots | `scripts/evaluation/analyse_r1_complements.py` (9 tests), sur les exécutions de bout en bout du protocole 10 et sur `data/evaluation/volet_b/seuil_b2.json` (protocole 06, section 7), empreintes contrôlées ; données dans `data/` |
+| contrôle des citations et comptage des tokens : de l'ordre de la microseconde et de 0,1 s | journal d'usage de l'IA, session 74 |
+| premier lot d'adaptation refusé (8 faux sur 30), réponses recopiées | `scripts/adaptation_qwen/donnees_adaptation.py`, en-tête ; #107 |
+| PR, revues et commits au 5 décembre, PR #165 | API GitHub et `git log` de `dev`, relevés le 5 décembre 2026 ; journal d'usage de l'IA, session 75 |
+| commits et revues depuis le relevé du 26 novembre | `git log` de toutes les branches, des tags et des têtes de PR, et API GitHub, le 5 décembre 2026 |
+| board au 5 décembre | API GitHub (Projects), le 5 décembre 2026 |
