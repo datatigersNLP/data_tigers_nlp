@@ -47,9 +47,18 @@ def esc_code(s):
         s = s.replace(tok, tok + r'\allowbreak{}')
     return s.replace(r'\allowbreak{}' * 2, r'\allowbreak{}')
 
+# liens (#195) : [texte](adresse) devient un lien cliquable sur le texte ; une adresse nue, un lien sur elle-même
+LIEN = re.compile(r'\[([^\]\n]+)\]\((https?://[^)\s]+)\)')
+URL = re.compile(r'https?://[^\s<>()\x01]+[^\s<>()\x01.,;:!?\u00BB]')
+
+def url_tex(u):
+    """Adresse dans \\href ou \\url : seuls # et % s'y échappent (hyperref)."""
+    return u.replace('%', r'\%').replace('#', r'\#')
+
 def strip_md(s):
     """texte nu, pour mesurer la largeur d'une cellule"""
     s = s.replace('️','')
+    s = LIEN.sub(r'\1', s)          # un lien se mesure à son texte
     s = re.sub(r'\*\*|\*|`', '', s)
     return s
 
@@ -65,7 +74,9 @@ def inline(s):
         stash[key] = (kind, content)
         return key
     s = s.replace('\uFE0F', '')
+    s = LIEN.sub(lambda m: put('L', (m.group(1), m.group(2))), s)
     s = re.sub(r'`([^`]+)`',        lambda m: put('C', m.group(1)), s)
+    s = URL.sub(lambda m: put('U', m.group(0)), s)
     s = re.sub(r'\*\*(.+?)\*\*',   lambda m: put('B', m.group(1)), s)
     s = re.sub(r'(?<![\w*])\*([^*\n]+?)\*(?![\w*])', lambda m: put('I', m.group(1)), s)
 
@@ -76,6 +87,8 @@ def inline(s):
             kind, content = stash[m.group(0)]
             if kind == 'C': return '\\code{' + esc_code(content) + '}'
             if kind == 'B': return '\\textbf{' + render(content) + '}'
+            if kind == 'L': return '\\href{' + url_tex(content[1]) + '}{' + inline(content[0]) + '}'
+            if kind == 'U': return '\\url{' + url_tex(content) + '}'
             return '\\textit{' + render(content) + '}'
         return re.sub(r'\x01\d+\x01', back, txt)
     return render(s)
@@ -130,7 +143,8 @@ def chunks_of(cell, credit):
         for tok in re.split(r'\s+', strip_md(src)):
             # les points de coupe (/, _, ., -) ne sont insérés que dans le code :
             # en texte courant, « 18/09 » est insécable et doit être mesuré entier.
-            for part in (SPLIT.split(tok) if mono else [tok]):
+            # une adresse se coupe aussi (xurl) : elle se mesure par morceaux, comme le code
+            for part in (SPLIT.split(tok) if mono or tok.startswith(('http://', 'https://')) else [tok]):
                 if not part: continue
                 # On mesure le mot entier (plafonné) : une remise de césure
                 # rendait la colonne trop étroite et forçait des coupures laides.
