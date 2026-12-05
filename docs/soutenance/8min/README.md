@@ -44,6 +44,7 @@ Les anciennes diapositives 10 (données synthétiques), 11 (bilan) et 12 (questi
 - `script_oral.md` : le texte exact à dire, diapositive par diapositive, avec le minutage, l'ordre des apparitions et la répartition des orateurs retenue le 28/11 ; généré depuis les notes du support par `script_oral.py`, il ne peut pas en diverger. Version imprimable : `script_oral.pdf`.
 - `questions_reponses.md` : 44 questions probables du jury, avec une réponse courte, chiffrée et sourcée. Version imprimable : `questions_reponses.pdf`.
 - `../presentation_8min.pdf` : PDF de secours du support, une page par appui comme à l'écran (les 9 diapositives pas à pas, le sommaire des annexes et les 17 annexes), à ouvrir en plein écran si le navigateur ne peut pas afficher le HTML. Les notes de l'orateur n'y figurent pas : elles sont dans le script.
+- `../presentation_8min_diapositives.pdf` : PDF remis à l'enseignant (#195), une page par diapositive dans son état final (tous les appuis faits) : les 9 diapositives, le sommaire des annexes et les 17 annexes, 27 pages. Contrôle du 5 décembre : chaque page a exactement le texte du dernier appui de sa diapositive dans le PDF de secours.
 
 ## Des schémas animés construits sur des données réelles
 
@@ -76,6 +77,7 @@ Les PDF :
 python3 docs/latex/build.py docs/soutenance/8min/script_oral.md
 (cd docs/soutenance/8min && latexmk -xelatex -interaction=nonstopmode -halt-on-error script_oral.tex)     # idem pour questions_reponses
 PLAYWRIGHT_CORE=<chemin de playwright-core> node docs/soutenance/8min/exporter_pdf.js docs/soutenance/presentation_8min.html docs/soutenance/presentation_8min.pdf
+PLAYWRIGHT_CORE=<chemin de playwright-core> node docs/soutenance/8min/exporter_pdf.js docs/soutenance/presentation_8min.html docs/soutenance/presentation_8min_diapositives.pdf --etat-final
 ```
 
 Supprimer ensuite les `.tex` intermédiaires : seuls le Markdown et le PDF sont versionnés. Contrôler dans le journal de compilation (`^! `, `Overfull`, `Underfull`, `Missing character`) qu'il n'y a rien. L'export du support exige `playwright-core` 1.60.0 avec son Chromium et `pdfunite` ; il refuse toute requête hors du fichier local.
