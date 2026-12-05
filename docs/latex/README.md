@@ -16,12 +16,18 @@ Markdown et le PDF sont versionnés.
   titres, tableaux, encadrés, en-tête courant paramétrable).
 - `md2tex.py` : conversion du Markdown (titres, tableaux, listes, citations,
   blocs de code, symboles). Les titres commençant par « Annexe » ne sont pas
-  numérotés mais figurent au sommaire.
+  numérotés mais figurent au sommaire. Liens cliquables (#195) : `[texte](adresse)`
+  devient un lien sur le texte, une adresse nue un lien sur elle-même (hors code) ;
+  les adresses se coupent n'importe où (`xurl`) et s'écrivent dans la police du texte.
 - `build.py` : assemblage, bandeau de titre et en-tête courant par document
   (tables `BANDEAU` et `ENTETE`), plus une **passe de mesure** : avant de
   générer le document, XeLaTeX mesure la largeur réelle du plus large fragment
   insécable de chaque colonne, ce qui permet de dimensionner les tableaux sans
-  débordement.
+  débordement. Table `COUVERTURE` (#195) : page de garde à l'identité du site
+  (fond papier, bandeau vert, tigre du logo dessiné rectangle par rectangle depuis
+  `docs/charte/logo/logo-tigre.svg`, liens cliquables), suivie d'une page de titre
+  et d'une page de table des matières ; table `ACCENT_SITE` : documents remis à
+  l'enseignant, dont l'accent prend le vert du site.
 
 ## Ajouter un document
 
